@@ -86,7 +86,7 @@ def FISTA(I,basis,lambd,num_iter,eta=None, useMAGMA=True):
         ahat_y = ahat_y.add(eta * basis.t().mm(Res))
         ahat = ahat_y.sub(eta * lambd).clamp(min = 0.)
         ahat_y = ahat.add(ahat.sub(ahat_pre).mul((tk-1)/(tk_n)))
-    Res = I - torch.mm(basis,ahat)
+        Res = I - torch.mm(basis,ahat)
     return ahat, Res
 
 def ISTA(I,basis,lambd,num_iter,eta=None, useMAGMA=True):
